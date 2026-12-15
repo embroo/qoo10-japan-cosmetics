@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1000px; height: 1000px; overflow: hidden;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: linear-gradient(155deg, #eef9fb 0%, #ffffff 55%, #e6f4f1 100%);
+    position: relative; color: #1a2b34;
+  }
+  .top-bar {
+    background: #0f3d4c; color: #fff; text-align: center;
+    padding: 18px 20px; font-size: 24px; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .top-bar span { color: #7ef2d4; margin: 0 10px; }
+  .badge-row {
+    display: flex; justify-content: center; gap: 14px; margin-top: 22px;
+  }
+  .badge {
+    background: #ffffff; border: 2px solid #0f766e; color: #0f766e;
+    padding: 8px 20px; border-radius: 999px; font-size: 20px; font-weight: 800;
+    box-shadow: 0 4px 10px rgba(15,118,110,0.08);
+  }
+  .badge.accent {
+    background: #0f766e; color: #fff; border-color: #0f766e;
+  }
+  .stage {
+    display: flex; align-items: center; justify-content: center; gap: 26px;
+    margin: 26px 36px 0; height: 530px; position: relative;
+  }
+  .card {
+    background: #fff; border-radius: 24px; padding: 16px;
+    box-shadow: 0 14px 34px rgba(15,61,76,0.10);
+    border: 1px solid #d9ecec; text-align: center; position: relative;
+  }
+  .card.main { width: 410px; height: 480px; }
+  .card.sub { width: 390px; height: 460px; }
+  .card img {
+    width: 100%; height: 365px; object-fit: cover; border-radius: 16px;
+  }
+  .card .cap {
+    margin-top: 12px; font-size: 21px; font-weight: 800; color: #0f3d4c; line-height: 1.3;
+  }
+  .card .subcap {
+    font-size: 16px; color: #4b6570; font-weight: 600; margin-top: 3px;
+  }
+  .plus {
+    font-size: 46px; font-weight: 900; color: #0f766e;
+  }
+  .gift-pill {
+    position: absolute; right: 26px; top: 10px;
+    background: linear-gradient(135deg, #ff5e62, #ff9966); color: #fff;
+    padding: 12px 22px; border-radius: 18px; font-size: 20px; font-weight: 800;
+    box-shadow: 0 8px 20px rgba(255,94,98,0.28);
+    transform: rotate(3deg); z-index: 10;
+  }
+  .bottom-box {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: #ffffff; border-top: 3px solid #0f766e;
+    padding: 24px 36px; text-align: center;
+  }
+  .title {
+    font-size: 32px; font-weight: 900; color: #0f3d4c; line-height: 1.3;
+  }
+  .subtitle {
+    margin-top: 10px; font-size: 21px; font-weight: 700; color: #0f766e;
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">韓国正規流通品 <span>|</span> 1~2営業日発送 <span>|</span> 二重エアキャップ梱包</div>
+  <div class="badge-row">
+    <div class="badge accent">使用期限 2029年8月まで</div>
+    <div class="badge">追跡番号すぐ登録</div>
+    <div class="badge">追加料金なし</div>
+  </div>
+  <div class="stage">
+    <div class="gift-pill">おまけ付! Torridenマスク1枚</div>
+    <div class="card main">
+      <img src="src/snature_clean.jpg" alt="S.NATURE">
+      <div class="cap">S.NATURE スクワランクリーム</div>
+      <div class="subcap">本品 60ml ＋ 携帯用 30ml</div>
+    </div>
+    <div class="plus">＋</div>
+    <div class="card sub">
+      <img src="src/oy_fillimilli_2.jpg" alt="Fillimilli">
+      <div class="cap">Fillimilli Vフェイスかっさ</div>
+      <div class="subcap">ガラス製・マット質感</div>
+    </div>
+  </div>
+  <div class="bottom-box">
+    <div class="title">うるおい保湿クリーム＋Vフェイスかっさ ホームケアセット</div>
+    <div class="subtitle">【韓国最新製造分】割れない二重プチプチ＋頑丈BOXでお届け</div>
+  </div>
+</body>
+</html>

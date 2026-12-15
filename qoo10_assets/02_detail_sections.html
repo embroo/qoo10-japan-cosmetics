@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 860px; background: #f4f7f8;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    color: #1a2b34; line-height: 1.6;
+  }
+  .section {
+    width: 860px; background: #ffffff; padding: 48px 42px; margin-bottom: 24px;
+  }
+  .eyebrow {
+    display: inline-block; background: #e6f4f1; color: #0f766e;
+    font-size: 15px; font-weight: 800; padding: 6px 16px; border-radius: 999px;
+    letter-spacing: 0.06em; margin-bottom: 12px;
+  }
+  h1 { font-size: 32px; font-weight: 900; color: #0f3d4c; line-height: 1.35; }
+  h2 { font-size: 27px; font-weight: 900; color: #0f3d4c; margin-bottom: 10px; }
+  .lead { font-size: 17px; color: #4a626d; margin-top: 10px; }
+
+  .set-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px;
+  }
+  .set-card {
+    background: #f9fbfb; border: 1.5px solid #dce9eb; border-radius: 18px;
+    padding: 14px; text-align: center;
+  }
+  .set-card img {
+    width: 100%; height: 210px; object-fit: cover; border-radius: 12px; background: #fff;
+  }
+  .set-tag {
+    display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 800;
+    color: #fff; background: #0f766e; padding: 3px 12px; border-radius: 999px;
+  }
+  .set-tag.gift { background: #e85d4a; }
+  .set-name { font-size: 16px; font-weight: 800; color: #0f3d4c; margin-top: 8px; }
+  .set-desc { font-size: 13.5px; color: #546e7a; margin-top: 4px; }
+
+  .steps-box {
+    margin-top: 34px; background: #f2f9f8; border-radius: 20px; padding: 28px;
+    border: 1px solid #cce6e2;
+  }
+  .steps-title { font-size: 21px; font-weight: 900; color: #0f3d4c; margin-bottom: 18px; text-align: center; }
+  .step-row {
+    display: flex; align-items: center; gap: 18px; background: #fff;
+    border-radius: 14px; padding: 16px 20px; margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(15,61,76,0.05);
+  }
+  .step-row:last-child { margin-bottom: 0; }
+  .step-num {
+    min-width: 78px; text-align: center; background: #0f3d4c; color: #7ef2d4;
+    font-weight: 900; font-size: 15px; padding: 8px 10px; border-radius: 10px;
+  }
+  .step-text strong { display: block; font-size: 17px; color: #0f3d4c; }
+  .step-text span { font-size: 14px; color: #4b6570; }
+
+  .trust-banner {
+    background: linear-gradient(135deg, #0f3d4c, #155e63); color: #fff;
+    border-radius: 20px; padding: 26px 28px; margin-bottom: 24px;
+  }
+  .trust-banner h2 { color: #fff; margin-bottom: 6px; }
+  .trust-banner p { color: #d5f2ed; font-size: 15.5px; }
+
+  .pack-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px;
+  }
+  .pack-card {
+    border: 1.5px solid #dce9eb; border-radius: 16px; overflow: hidden; background: #fff;
+  }
+  .pack-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
+  .pack-cap {
+    padding: 12px 14px; font-size: 14.5px; font-weight: 800; color: #0f3d4c;
+    background: #f8fbfb; border-top: 1px solid #e4eff1;
+  }
+  .pack-cap span { color: #0f766e; margin-right: 6px; }
+
+  .exp-box {
+    display: flex; align-items: center; gap: 22px; margin-top: 22px;
+    background: #fff9f0; border: 2px solid #f59e0b; border-radius: 18px; padding: 18px;
+  }
+  .exp-box img {
+    width: 170px; height: 200px; object-fit: cover; border-radius: 12px; border: 1px solid #e5d5b5;
+  }
+  .exp-info h3 { font-size: 20px; font-weight: 900; color: #92400e; margin-bottom: 8px; }
+  .exp-info p { font-size: 15px; color: #4b3b22; }
+
+  .promise-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px;
+  }
+  .promise-item {
+    background: #f4f9f9; border-radius: 14px; padding: 16px; text-align: center;
+    border: 1px solid #d7e8ea;
+  }
+  .promise-item strong { display: block; font-size: 16px; color: #0f3d4c; margin-bottom: 4px; }
+  .promise-item span { font-size: 13.5px; color: #4b6570; }
+
+  .spec-table {
+    width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14.5px;
+  }
+  .spec-table th, .spec-table td {
+    border: 1px solid #d9e6e8; padding: 12px 14px; text-align: left; vertical-align: top;
+  }
+  .spec-table th { width: 28%; background: #f1f7f8; color: #0f3d4c; font-weight: 800; }
+  .notice-box {
+    margin-top: 20px; background: #fff5f5; border: 1.5px solid #feb2b2;
+    border-radius: 14px; padding: 18px 20px; font-size: 14px; color: #742a2a;
+  }
+  .notice-box strong.notice-title { display: block; font-size: 15.5px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- SECTION 2: SET & 3-STEP ROUTINE -->
+<div class="section" id="sec-set">
+  <div class="eyebrow">SEOUL CARE SELECT · HOME ESTHETIC SET</div>
+  <h1>塗って、流して、集中保湿。<br>韓国人気アイテム3点 ホームケアセット</h1>
+  <p class="lead">S.NATUREの人気スクワラン水分クリーム（本品60ml＋携帯用30ml）に、FillimilliのVフェイスかっさ、さらにTorridenマスク1枚をおまけでお付けした限定セットです。</p>
+
+  <div class="set-grid">
+    <div class="set-card">
+      <img src="src/snature_clean.jpg" alt="S.NATURE">
+      <div class="set-tag">MAIN 1</div>
+      <div class="set-name">S.NATURE 水分クリーム</div>
+      <div class="set-desc">本品 60ml ＋ 携帯用 30ml<br>べたつかずしっとり密着保湿</div>
+    </div>
+    <div class="set-card">
+      <img src="src/oy_fillimilli_2.jpg" alt="Fillimilli">
+      <div class="set-tag">MAIN 2</div>
+      <div class="set-name">Fillimilli Vフェイスかっさ</div>
+      <div class="set-desc">ガラス製（マット質感）<br>フェイスラインにフィットするV型</div>
+    </div>
+    <div class="set-card">
+      <img src="src/oy_torriden_1.png" alt="Torriden">
+      <div class="set-tag gift">特典おまけ</div>
+      <div class="set-name">Torriden ダイブインマスク</div>
+      <div class="set-desc">1枚プレゼント！<br>低分子ヒアルロン酸集中ケア</div>
+    </div>
+  </div>
+
+  <div class="steps-box">
+    <div class="steps-title">毎日3分！簡単3ステップの使い方</div>
+    <div class="step-row">
+      <div class="step-num">STEP 1</div>
+      <div class="step-text">
+        <strong>スクワランクリームをたっぷり塗布</strong>
+        <span>洗顔後・化粧水のあとに、顔から首筋までクリームをやさしく広げます。摩擦を防ぐため少し多めがおすすめです。</span>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">STEP 2</div>
+      <div class="step-text">
+        <strong>Vフェイスかっさでやさしく流す</strong>
+        <span>かっさのカーブ面を使い、あご先から耳の下、頬、首筋へと心地よい力加減でゆっくり滑らせます。</span>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">STEP 3</div>
+      <div class="step-text">
+        <strong>おまけのTorridenマスクでスペシャルケア</strong>
+        <span>乾燥が気になる日の夜は、クリームの前にTorridenダイブインマスクを15分プラスしてうるおいチャージ。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: REAL PACKAGING & TRUST -->
+<div class="section" id="sec-trust">
+  <div class="trust-banner">
+    <h2>海外配送の「不安」をゼロにする4つの約束</h2>
+    <p>「箱潰れが心配」「古い在庫では？」「届くのが遅い」というお声に応え、実際の梱包写真をそのまま公開します。</p>
+  </div>
+
+  <div class="pack-grid">
+    <div class="pack-card">
+      <img src="src/wrap_before_cream.jpg" alt="Before Cream">
+      <div class="pack-cap"><span>Before</span> クリーム外箱・専用エアキャップ準備</div>
+    </div>
+    <div class="pack-card">
+      <img src="src/wrap_after_cream.jpg" alt="After Cream">
+      <div class="pack-cap"><span>After</span> 厚手二重エアキャップでしっかり保護</div>
+    </div>
+    <div class="pack-card">
+      <img src="src/wrap_before_guasha.jpg" alt="Before Guasha" style="object-position: center 20%;">
+      <div class="pack-cap"><span>Before</span> ガラス製Vフェイスかっさ（破損注意）</div>
+    </div>
+    <div class="pack-card">
+      <img src="src/wrap_after_guasha.jpg" alt="After Guasha">
+      <div class="pack-cap"><span>After</span> 全面二重プチプチ＋頑丈BOX発送</div>
+    </div>
+  </div>
+
+  <div class="exp-box">
+    <img src="src/exp_20290830.jpg" alt="EXP 20290830">
+    <div class="exp-info">
+      <h3>使用期限：2029年8月まで（韓国最新製造分）</h3>
+      <p>韓国正規流通ルートから仕入れた最新製造分のみを発送しています。<br>古い在庫や開封済み品、小分け・再包装品は一切取り扱いません。</p>
+    </div>
+  </div>
+
+  <div class="promise-grid">
+    <div class="promise-item">
+      <strong>1~2営業日以内に出荷</strong>
+      <span>ご注文確認後すぐ発送し、QXPRESS追跡番号を登録します。</span>
+    </div>
+    <div class="promise-item">
+      <strong>二重プチプチ＋BOX</strong>
+      <span>薄いビニール袋ではなく段ボール箱で箱潰れを防ぎます。</span>
+    </div>
+    <div class="promise-item">
+      <strong>追加料金なし</strong>
+      <span>オプション追加料金なしの分かりやすいセット価格です。</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: SPECS, INGREDIENTS & NOTICE -->
+<div class="section" id="sec-spec">
+  <div class="eyebrow">PRODUCT DETAILS &amp; CAUTION</div>
+  <h2>成分・仕様・ご使用上の注意</h2>
+
+  <table class="spec-table">
+    <tr>
+      <th>セット内容</th>
+      <td>① S.NATURE アクアスクワランモイスチャークリーム 60ml ＋ 携帯用30ml<br>② Fillimilli Vフェイスかっさ 1個<br>③ 【おまけ】Torriden ダイブインマスク 1枚</td>
+    </tr>
+    <tr>
+      <th>クリーム主な保湿成分</th>
+      <td>スクワラン（150,000ppm）、ベタイン、パンテノール、8種ヒアルロン酸、コラーゲン、アセチルヘキサペプチド-8、アルギニン、アラントイン、アデノシン等（原産国：韓国）</td>
+    </tr>
+    <tr>
+      <th>かっさ仕様</th>
+      <td>商品名：Fillimilli Vフェイスかっさ ／ 材質：ガラス（マット質感） ／ 原産国：中国（販売元：CJ Olive Young）</td>
+    </tr>
+    <tr>
+      <th>発送方法</th>
+      <td>韓国よりQXPRESS（SmartShip）にて直送・追跡番号あり</td>
+    </tr>
+  </table>
+
+  <div class="notice-box">
+    <strong class="notice-title">ご使用および保管上の注意</strong>
+    ・本品のかっさは<strong>ガラス製</strong>です。落下や強い衝撃により破損する恐れがありますので、お取り扱いに十分ご注意ください。<br>
+    ・傷や湿疹、皮膚炎などの異常がある部位にはご使用にならないでください。<br>
+    ・使用中または使用後に赤み・腫れ・かゆみ等の異常が現れた場合は使用を中止し、皮膚科専門医等へご相談ください。<br>
+    ・同じ部位を強く押しすぎたり、無理な力を加えないでください。乳幼児の手の届かない場所に保管してください。
+  </div>
+</div>
+
+<script>
+const sec = new URLSearchParams(location.search).get("sec");
+if (sec) {
+  document.querySelectorAll(".section").forEach(el => {
+    el.style.display = el.id === sec ? "block" : "none";
+    el.style.marginBottom = "0";
+  });
+}
+</script>
+</body>
+</html>
